@@ -1,0 +1,37 @@
+def make_factor(vars, table):
+    #A factor is a list of variables and a table mapping each row of values to a probability
+    return {"vars":vars, "table": table}
+
+def init_factors():
+    #Local CPTs of the alarm network from the project instructions
+    p_b = make_factor(["B"], {
+        ("+b",): 0.001,
+        ("-b",): 0.999})
+
+    p_e = make_factor(["E"], {
+        ("+e",): 0.002,
+        ("-e",): 0.998})
+
+    p_a = make_factor(["B", "E", "A"], {
+        ("+b", "+e", "+a"): 0.95,
+        ("+b", "+e", "-a"): 0.05,
+        ("+b", "-e", "+a"): 0.94,
+        ("+b", "-e", "-a"): 0.06,
+        ("-b", "+e", "+a"): 0.29,
+        ("-b", "+e", "-a"): 0.71,
+        ("-b", "-e", "+a"): 0.001,
+        ("-b", "-e", "-a"): 0.999})
+
+    p_j = make_factor(["A", "J"], {
+        ("+a", "+j"): 0.9,
+        ("+a", "-j"): 0.1,
+        ("-a", "+j"): 0.05,
+        ("-a", "-j"): 0.95})
+
+    p_m = make_factor(["A", "M"], {
+        ("+a", "+m"): 0.7,
+        ("+a", "-m"): 0.3,
+        ("-a", "+m"): 0.01,
+        ("-a", "-m"): 0.99})
+
+    return [p_b, p_e, p_a, p_j, p_m]
