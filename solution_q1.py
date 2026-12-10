@@ -1,3 +1,18 @@
+"""
+Project 4 Q1: Variable elimination for P(B | +j) on the alarm network.
+
+Factors start as the local CPTs with evidence selected. For each hidden
+variable (M, A, E), join all factors mentioning it and sum it out,
+Then join what remains and normalize. Eliminating M first keeps factors
+small. All formulas and steps taken directly from process outlined in the slides.
+"""
+
+QUERY_VAR = "B" # Burglary
+EVIDENCE = {"J": "+j"} # john called
+#order for variable elim, M first because there is no evidence given about it, 
+# so summing it out of P(M|A) gives a table of all 1s at no cost
+ELIMINATION_ORDER = ["M", "A", "E"] 
+
 def make_factor(vars, table):
     #A factor is a list of variables and a table mapping each row of values to a probability
     return {"vars":vars, "table": table}
