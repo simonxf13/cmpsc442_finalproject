@@ -51,6 +51,7 @@ def init_factors():
 
     return [p_b, p_e, p_a, p_j, p_m]
 
+#First step of variable elimination
 def select_evidence(factor, evidence):
     #Keep only the rows that agree with observed evidence
     new_table = {}
@@ -65,3 +66,12 @@ def select_evidence(factor, evidence):
         if keep_row:
             new_table[row] = prob
     return make_factor(factor["vars"], new_table)
+
+def join_factors(factor1, factor2, join_var):
+    # Similar to database join, takes two factors and combines them based on the join variable
+    return
+def marginalize(factor, var):
+    #takes in a factor and sums out the given variable
+    return
+def normalize():
+    return
