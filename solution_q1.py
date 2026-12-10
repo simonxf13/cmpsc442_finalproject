@@ -50,3 +50,18 @@ def init_factors():
         ("-a", "-m"): 0.99})
 
     return [p_b, p_e, p_a, p_j, p_m]
+
+def select_evidence(factor, evidence):
+    #Keep only the rows that agree with observed evidence
+    new_table = {}
+
+    for row, prob in factor["table"].items():
+        keep_row = True
+        for i in range(len(factor["vars"])):
+            var = factor["vars"][i]
+            if var and evidence and row[i] != evidence[var]:
+                keep_row = False
+
+        if keep_row:
+            new_table[row] = prob
+    return make_factor(factor["vars"], new_table)
